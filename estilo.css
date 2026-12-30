@@ -20,11 +20,17 @@ p { text-align: justify; hyphens: auto; overflow-wrap: break-word; }
 
 /* El logotipo, con las medidas de src/components/Logotipo.js. */
 .marca {
-  display: flex; align-items: center; margin-bottom: 2.5rem;
+  display: flex; align-items: center; margin-bottom: 1.25rem;
   font: 400 2rem/.95 Anton, Impact, sans-serif; color: #fff;
 }
 .marca svg { width: .78em; height: 1.3em; margin: -.18em 0; }
 .marca path { stroke: #CFFF3D; stroke-width: 21.5; }
+
+.idiomas { display: flex; flex-wrap: wrap; column-gap: 1.125rem; margin-bottom: 2rem; font-size: .875rem; }
+.idiomas > * { padding: .375rem 0; color: #949AA3; text-decoration: none; }
+.idiomas a:hover { color: #fff; }
+.idiomas [aria-current] { color: #CFFF3D; }
+
 h1 {
   font: 400 2.25rem/1.2 Anton, Impact, sans-serif;
   text-transform: uppercase; color: #fff; margin: 0 0 .5rem;
@@ -33,6 +39,18 @@ h2 {
   font: 400 1.375rem/1.25 Anton, Impact, sans-serif;
   color: #fff; margin: 2.75rem 0 .75rem;
 }
+/* «DATENSCHUTZERKLÄRUNG» no cabe en un teléfono angosto con el tamaño normal. */
+:lang(de) > body h1 { font-size: min(2.25rem, 9.6vw); }
+/* Las palabras del alemán y del francés son largas: justificadas en un teléfono,
+   dejan huecos grandes. */
+@media (max-width: 34rem) { :lang(de) > body p, :lang(fr) > body p { text-align: left; } }
+/* Anton e Inter no traen letras japonesas: van las del teléfono, en negrita. En
+   japonés no se justifica ni se parte por palabras. */
+:lang(ja) > body { font-family: Inter, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif; line-height: 1.8; }
+:lang(ja) > body :is(h1, h2) { font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif; font-weight: 700; line-height: 1.4; word-break: auto-phrase; }
+:lang(ja) > body h1 { font-size: 1.75rem; }
+:lang(ja) > body h2 { font-size: 1.25rem; }
+:lang(ja) > body p { text-align: left; line-break: strict; }
 strong { font-weight: 600; color: #fff; }
 a { color: #CFFF3D; text-underline-offset: .2em; }
 a:focus-visible { outline: 2px solid #CFFF3D; outline-offset: 3px; border-radius: 2px; }
